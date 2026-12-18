@@ -5,7 +5,45 @@ use DateTime;
 class ReservationModels
 {
 public function __construct(private PDO $db) {}
- 
+
+ public function base(int $couvert, string $menu, string $dateDebut, string $dateFin): int
+    {
+        $stmt = $this->db->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => $menu]);
+        $prix = $stmt->fetchColumn();
+
+        if ($prix === false) {
+            throw new InvalidArgumentException("Menu introuvable : $menu");
+        }
+
+        $debut = new DateTime($dateDebut);
+        $fin   = new DateTime($dateFin);
+
+        if ($fin < $debut) {
+            throw new InvalidArgumentException('Erreur');
+        }
+        $jours = $debut->diff($fin)->days + 1;
+        $repas = $couvert * $jours;
+
+        return $repas * (int) $prix;
+    }
+
+public function majoration(int $base): int
+{
+    return (int) round($base * 1.10);
+}
+
+public function remise(int $base): int
+{
+    return (int) round($base * 0.90);
+}
+
+public function arrondi(int $montant): int
+{
+    return intdiv($montant + 99, 100) * 100;
+}
+
+
 public function doReservationConf(string $client, int $nbCouvert, string $Menu,DateTime $dated, DateTime $datef ,DateTime $dateJ ,bool $validiter):void 
 {
     $sql = "INSERT INTO reservations
