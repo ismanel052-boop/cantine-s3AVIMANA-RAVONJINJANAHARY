@@ -42,6 +42,21 @@ public function saisieCorrect(string $name):bool
     }
     return true;
 }
+public function ListMenu():array 
+{
+    $sql = "SELECT * FROM Menu";
+    return  $this->db->query($sql)->fetchAll();
+}
+public function isInMenu(string $menus){
+    $menu = $this->ListMenu();
+    foreach($menu as $men){
+        if($menu["code"] === $menus){
+            return false;
+            break;
+        }
+    }
+    return true;
+}
     public function couvertConf(int $nbCouvert):bool
     {
         if($nbCouvert < 0 || $nbCouvert > 50){
@@ -52,9 +67,9 @@ public function saisieCorrect(string $name):bool
         }
         return true;
     } 
-    public function R1(string $name , int $nbCouvert):bool 
+    public function R1(string $name , int $nbCouvert,$menu):bool 
     {
-        return $this->couvertConf($nbCouvert) && $this->saisieCorrect($name);
+        return $this->couvertConf($nbCouvert) && $this->saisieCorrect($name) && $this->isInMenu($menu);
     }
     public function R2(DateTime $debut ,DateTime $fin):bool 
     {

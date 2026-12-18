@@ -19,9 +19,9 @@ class ReservationController
         $status = true;
 
         $errors = [];
-        $veriffR1 = $modelReservation->R1($client , $nbcouvert);
+        $veriffR1 = $modelReservation->R1($client , $nbcouvert ,$Menu);
         if(!$veriffR1){
-            $errors['R1'] = 'Nom invalide (1 à 40 caractères) ou nombre de couverts hors limites.';
+            $errors['R1'] = 'Nom invalide (1 à 40 caractères) ou nombre de couverts hors limites ou Menu Invalide.';
             $status = false;
         }
         $dateDebut = DateTime::createFromFormat("!Y-m-d", $dated);
