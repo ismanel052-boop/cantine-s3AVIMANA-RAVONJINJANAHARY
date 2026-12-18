@@ -14,7 +14,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-|2026-12-18|T1|T2 :Saisie correct et Date correct R1,R2|101|Pas encore|
+|2026-12-18|d8cf02c|T1,T2 :Saisie correct et Date correct R1,R2|101|Pas encore|
+|2026-12-18|582522d|Fin niveau 1|101,102,103,104|oui|
 | | | | | |
 | | | | | |
 | | | | | |

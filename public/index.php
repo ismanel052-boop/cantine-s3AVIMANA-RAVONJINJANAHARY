@@ -40,5 +40,9 @@ Flight::map('error', function (Throwable $e) {
     header('Content-Type: text/plain; charset=utf-8');
     echo $e->getMessage() . "\n" . $e->getFile() . ':' . $e->getLine();
 });
+Flight::route('POST /annuler/@id', function(){
+    $pdo = Flight::db();
+    $controller = new ReservationController($pdo);
+});
 
 Flight::start();
