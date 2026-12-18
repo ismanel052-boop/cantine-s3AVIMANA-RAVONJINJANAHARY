@@ -43,6 +43,28 @@ public function arrondi(int $montant): int
     return intdiv($montant + 99, 100) * 100;
 }
 
+public function calculMontant(int $couvert, string $menu, string $dateDebut, string $dateFin): int
+{
+    $debut = new DateTime($dateDebut);
+    $fin   = new DateTime($dateFin);
+    $jours = $debut->diff($fin)->days + 1;
+    $repas = $couvert * $jours;
+
+    $montant = $this->base($couvert, $menu, $dateDebut, $dateFin);
+
+    $aujourdhui = new DateTime('today');
+    $ecart = (int) $aujourdhui->diff(new DateTime($dateDebut))->format('%r%a');
+
+    if ($ecart >= 2 && $ecart <= 4) {
+        $montant = $this->majoration($montant);
+    }
+
+    if ($repas >= 100) {
+        $montant = $this->remise($montant);
+    }
+
+    return $this->arrondi($montant);
+}
 
 public function doReservationConf(string $client, int $nbCouvert, string $Menu,DateTime $dated, DateTime $datef ,DateTime $dateJ ,bool $validiter):void 
 {
