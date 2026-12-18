@@ -66,7 +66,7 @@ public function calculMontant(int $couvert, string $menu, string $dateDebut, str
     return $this->arrondi($montant);
 }
 
-public function doReservationConf(string $client, int $nbCouvert, string $Menu,DateTime $dated, DateTime $datef ,DateTime $dateJ ,bool $validiter):void 
+public function doReservationConf(string $client, int $nbCouvert, string $Menu,DateTime $dated, DateTime $datef ,DateTime $dateJ ,bool $validiter,int $montant):void 
 {
     $sql = "INSERT INTO reservations
     (client,menu,couverts,date_debut,date_fin,montant,date_reservation,date_annulation,remboursement,statut) 
@@ -82,7 +82,7 @@ public function doReservationConf(string $client, int $nbCouvert, string $Menu,D
         ':couvert' =>$nbCouvert,
         ':date_debut' =>$dated->format("Y-m-d"),
         ':date_fin' => $datef->format("Y-m-d"),
-        ':montant' => 0,
+        ':montant' => $montant,
         ':date_reservation'=> $dateJ->format("Y-m-d"),
         ':date_annulation' => ($status === 'annulee') ? $dateJ->format('Y-m-d') : null,
         ':remboursement' => 0,

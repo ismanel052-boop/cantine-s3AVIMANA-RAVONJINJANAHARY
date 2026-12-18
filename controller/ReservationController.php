@@ -17,7 +17,7 @@ class ReservationController
         $dateJ = trim((string) ($req->date_jour));
         $modelReservation = new ReservationModels(Flight::db());
         $status = true;
-
+        $montant = $modelReservation->calculMontant($nbcouvert,$Menu,$dated,$datef);
         $errors = [];
         $veriffR1 = $modelReservation->R1($client , $nbcouvert ,$Menu);
         if(!$veriffR1){
@@ -42,7 +42,8 @@ class ReservationController
             $errors['R4'] = "Trop de couvert";
             $status = false;
         }
-        $modelReservation->doReservationConf($client,$nbcouvert,$Menu,$dateDebut,$dateFin,$dateJour,$status);
+
+        $modelReservation->doReservationConf($client,$nbcouvert,$Menu,$dateDebut,$dateFin,$dateJour,$status,$montant);
         
     } 
 }
