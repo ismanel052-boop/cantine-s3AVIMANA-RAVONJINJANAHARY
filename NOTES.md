@@ -4,11 +4,11 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |AVIMANA Brechard Neil Ismael| ETU4629|ismanel052-boop|
+| Étudiant B |RAVONJINJANAHARY Sandiniaina Hasintsoa| ETU4981 |Hasintsoaa|
 
 Adresse du dépôt public : 
-
+https://github.com/ismanel052-boop/cantine-s3AVIMANA-RAVONJINJANAHARY
 ---
 
 ## Aide-mémoire
@@ -88,9 +88,12 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les champs du formulaire sont en texte libre car tout le monde peut modifier le HTML donc c'est pas proteger. Les règles doivent être revérifiées côté serveur, sur des champs considérés comme du texte libre, sinon on risque d'enregistrer des données fausses.
+
+2. Une réservation annulée vas continuer à occuper de la place, on dirait que le créneau est complet alors qu'il est libre, et Mme Hanta refuserait ou perdrait des clients alors qu'elle a encore de la place.
+
+
+3. Ordre fixe des règles : il garantit des messages cohérents et évite les requêtes SQL inutiles sur des entrés invalides. Exemple : une demande le 2026-03-03 avec 130 couverts/jour viole R3 et R4
 
 ### Niveau 2
 

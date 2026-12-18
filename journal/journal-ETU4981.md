@@ -15,7 +15,8 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 |2026-12-18|T3|T3 :Délai de préparation disponibilité R3,R4|Aucun|Pas encore|
-| | | | | |
+|2026-1é-18|"Niveau 1 reflexion"| | | |
+|2026-12-18|T3|T3 :Délai de préparation R3,disponibilité R4|115 et 119|B a relu le code de A; code bien structuré|
 | | | | | |
 
 ## Difficultés rencontrées
